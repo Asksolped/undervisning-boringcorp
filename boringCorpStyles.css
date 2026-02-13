@@ -1,0 +1,130 @@
+:root {
+  --bg: oklch(98% 0.02 250);
+  --text: oklch(20% 0.02 250);
+  --primary: oklch(55% 0.08 250);
+  --border: oklch(85% 0.02 250);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  color: inherit;
+}
+
+.nav-links a,
+.mobile-menu a {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  padding-bottom: 0.25rem;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.burger {
+  display: none;
+  font-size: 1.75rem;
+  background: none;
+  border: none;
+  color: inherit;
+  margin-right: 1rem;
+  anchor-name: --burger;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  height: 100dvh;
+  width: 50vw;
+  max-width: 320px;
+
+  padding: 2rem;
+  background: var(--bg);
+  border-top: none;
+  border-bottom: none;
+  border-left: 1px solid var(--border);
+
+  flex-direction: column;
+  gap: 2rem;
+
+  z-index: 1000;
+
+  transform: translateX(200%);
+  transition: transform 0.3s ease;
+}
+
+.mobile-menu:popover-open {
+  transform: translateX(102%);
+  pointer-events: auto;
+}
+
+.mobile-menu:not(:popover-open) {
+  pointer-events: none;
+}
+
+.mobile-menu::backdrop {
+  background: oklch(0% 0 0 / 0.4);
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mobile-menu {
+    display: flex;
+  }
+}
